@@ -2,15 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from excel_mcp_client.llm_config import create_chat_model
 from langchain.agents import create_agent
-from langchain_groq import ChatGroq
 from langchain_mcp_adapters.tools import load_mcp_tools
-
 from excel_mcp_client.client import ExcelMCPClient
-from excel_mcp_client.llm_config import (
-    GROQ_API_KEY,
-    GROQ_MODEL,
-)
 from excel_mcp_client.prompts import SYSTEM_PROMPT
 
 
@@ -24,12 +19,7 @@ class ExcelAgent:
 
         self.mcp_client = mcp_client
 
-        self.model = ChatGroq(
-            api_key=GROQ_API_KEY,
-            model=GROQ_MODEL,
-            temperature=0,
-            max_retries=2,
-        )
+        self.model = create_chat_model()
 
         self.agent: Any | None = None
 
